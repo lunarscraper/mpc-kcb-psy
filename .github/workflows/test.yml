@@ -23,11 +23,20 @@ jobs:
         with: { path: port }
       - uses: actions/checkout@v4
         with:
-          repository: sd88me/mpc-vst-plugins
-          ref: f373ae9c29ab1ad977c7ac1eaf59afa808db91f5
+          repository: open-mpc/mpc-vst-plugins
+          ref: 1af05b911e8580c8c2e473a1cc10119132e06eca
           path: mpc-vst-plugins
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - name: Pillow für den Skin-Check
+        run: python -m pip install pillow
       - name: Wrapper-Hosttest + Timing-Test
         working-directory: port
         env:
-          MPC_VST: ${{ github.workspace }}/mpc-vst-plugins 
-        run: bash vst/vst.text
+          MPC_VST: ${{ github.workspace }}/mpc-vst-plugins
+        run: bash vst/test.sh
+      - name: Skin + Force-Look erzeugen (offline)
+        working-directory: port
+        run: |
+          gcc -O2 -I"$GITHUB_WORKSPACE/mpc-vst-plugins/tools/vendor/force-shadow/tools" -o vst/build/shadow_art "$GITHUB_WORKSPACE/mpc-vst-plugins/tools/shadow_art.c" -lm
+          python3 "$GITHUB_WORKSPACE/mpc-vst-plugins/tools/gen_vst.py" vst/vst.json

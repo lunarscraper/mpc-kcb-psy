@@ -4,9 +4,9 @@ on:
   workflow_dispatch:
     inputs:
       version:
-        description: Version, z. B. 0.1.0
+        description: Version, z. B. 1.1.0
         required: true
-        default: 0.1.0
+        default: 1.1.0
       dry_run:
         description: Nur bauen und packen (kein Draft-Release)
         type: boolean
@@ -14,17 +14,18 @@ on:
 
 jobs:
   vst:
-    # mpc-vst-plugins auf genau den Commit gepinnt, gegen den der Port getestet wurde (beide Stellen gleich halten)
-    uses: sd88me/mpc-vst-plugins/.github/workflows/vst-release.yml@f373ae9c29ab1ad977c7ac1eaf59afa808db91f5
+    # open-mpc/mpc-vst-plugins auf genau den Commit gepinnt, gegen den der Port getestet wurde (beide Stellen gleich halten).
+    # Derselbe Stand wie bei Rattler 1.1 (Installation nach "VST2 Plugins" ab MPC OS 3.10.1, SAMPLE_ACCURATE im Wrapper).
+    uses: open-mpc/mpc-vst-plugins/.github/workflows/vst-release.yml@1af05b911e8580c8c2e473a1cc10119132e06eca
     permissions: { contents: write }
     with:
       tag: kcb-psy-vst-v${{ inputs.version }}
       version: ${{ inputs.version }}
-      tools_ref: f373ae9c29ab1ad977c7ac1eaf59afa808db91f5
+      tools_ref: 1af05b911e8580c8c2e473a1cc10119132e06eca
       vst_dir: vst
       build: bash vst/build.sh
       host_test: bash vst/test.sh
-      about: Psytrance Kick + Bass aus einer Engine, phasengenau gekoppelt (Sweep-Lock).
+      about: Psytrance Kick + Bass aus einer Engine, phasengenau gekoppelt (Sweep-Lock), samplegenaue Notenstarts; Force-Look mit großer Schrift und großen Touch-Flächen.
       plugin_id: kcb-psy
       license: MIT
       dry_run: ${{ inputs.dry_run }}
