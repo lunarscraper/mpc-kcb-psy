@@ -2,12 +2,14 @@
   "name": "KCB Psy",
   "vendor": "lunarscraper",
   "uid": "KCBp",
-  "version": 1000,
+  "version": 1100,
   "so": "kcb_psy.so",
   "params": "params.json",
   "layout": "layout.conf",
+  "skin_post": "force_look.py",
   "defines": {
-    "HAS_LFO_BPM": 1
+    "HAS_LFO_BPM": 1,
+    "SAMPLE_ACCURATE": 1
   },
   "build": {
     "root": "..",
@@ -16,14 +18,10 @@
       "src/mpc_adapter.c"
     ],
     "cflags": [
-      "-Isrc",
-      "-I/mv/wrapper",
-      "-Impc-vst-plugins/wrapper",
-      "-I../mpc-vst-plugins/wrapper"
+      "-Isrc"
     ],
     "libs": [
       "-lm"
     ]
-  },
-  "title_font": "fonts/TitilliumWeb-Bold.ttf"
+  }
 }

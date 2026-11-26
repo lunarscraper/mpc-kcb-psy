@@ -1,6 +1,6 @@
-/* Sample-accuracy test for the patched wrapper (vst/wrap_fix.py): a note-on delivered with
+/* Sample-accuracy test for the wrapper ("SAMPLE_ACCURATE": 1 in vst/vst.json): a note-on delivered with
  * deltaFrames = D must start sounding at frame D of that 128-frame host block, not at frame 0.
- * Built against the patched vst2_wrap.c by vst/test.sh; PASSED/FAILED. */
+ * Built against mpc-vst-plugins' vst2_wrap.c by vst/test.sh; PASSED/FAILED. */
 #include <math.h>
 #include <stdint.h>
 #include <stdio.h>
